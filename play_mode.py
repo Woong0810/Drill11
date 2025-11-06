@@ -26,13 +26,26 @@ def init():
 
     grass = Grass()
     game_world.add_object(grass, 0)
+    game_world.add_collision_pairs('grass:ball', grass, None)
 
     boy = Boy()
     game_world.add_object(boy, 1)
 
+    # 바닥에 공 배치
+    global balls
+    balls = [Ball(random.randint(200, 1600), 60, 0) for _ in range(20)]
+    game_world.add_objects(balls, 1)
+
+    game_world.add_collision_pairs('boy:ball', boy, None)
+    for ball in balls:
+        game_world.add_collision_pairs('boy:ball', None, ball)
+
+    zombie = [Zombie() for _ in range(4)]
+    game_world.add_objects(zombie, 1)
 
 def update():
     game_world.update()
+    game_world.handle_collision()
 
 
 def draw():
