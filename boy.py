@@ -187,7 +187,5 @@ class Boy:
         if group == 'boy:ball':
             self.ball_count += 1
         elif group == 'boy:zombie':
-            # self.is_gameOver = True
-            game_framework.quit()
-
+            self.is_gameOver = True
 

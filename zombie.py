@@ -71,4 +71,6 @@ class Zombie:
             self.offset_y /= 2
             if self.width < 100 or self.height < 100:
                 game_world.remove_object(self)
+        elif group == 'boy:zombie':
+            pass
 

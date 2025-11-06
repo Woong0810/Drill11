@@ -51,6 +51,9 @@ def update():
     game_world.update()
     game_world.handle_collision()
 
+    if boy.is_gameOver:
+        game_framework.quit()
+
 
 def draw():
     clear_canvas()
