@@ -35,6 +35,7 @@ class Zombie:
         self.dir = random.choice([-1,1])
         self.width = 200
         self.height = 200
+        self.offset = 50
 
     def get_bb(self):
         return self.x - 100, self.y - 100, self.x + 100, self.y + 100
@@ -64,6 +65,7 @@ class Zombie:
         if group == 'zombie:ball':
             self.width /= 2
             self.height /= 2
+            self.y -= self.width / 2
             if self.width < 100 or self.height < 100:
                 game_world.remove_object(self)
 
