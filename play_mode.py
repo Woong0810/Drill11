@@ -30,6 +30,7 @@ def init():
 
     boy = Boy()
     game_world.add_object(boy, 1)
+    game_world.add_collision_pairs('boy:zombie', boy, None)
 
     # 바닥에 공 배치
     global balls
@@ -44,6 +45,7 @@ def init():
     game_world.add_objects(zombies, 1)
     for zombie in zombies:
         game_world.add_collision_pairs('zombie:ball', zombie, None)
+        game_world.add_collision_pairs('boy:zombie', None, zombie)
 
 def update():
     game_world.update()
