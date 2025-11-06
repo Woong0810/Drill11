@@ -135,6 +135,7 @@ class Boy:
     def __init__(self):
 
         self.ball_count = 10
+        self.is_gameOver = False
 
         self.font = load_font('ENCR10B.TTF', 16)
 
@@ -185,5 +186,8 @@ class Boy:
     def handle_collision(self, group, other):
         if group == 'boy:ball':
             self.ball_count += 1
+        elif group == 'boy:zombie':
+            # self.is_gameOver = True
+            game_framework.quit()
 
 
