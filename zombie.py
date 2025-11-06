@@ -35,10 +35,11 @@ class Zombie:
         self.dir = random.choice([-1,1])
         self.width = 200
         self.height = 200
-        self.offset = 50
+        self.offset_x = 60
+        self.offset_y = 90
 
     def get_bb(self):
-        return self.x - 100, self.y - 100, self.x + 100, self.y + 100
+        return self.x - self.offset_x, self.y - self.offset_y, self.x + self.offset_x, self.y + self.offset_y
 
     def update(self):
         self.frame = (self.frame + FRAMES_PER_ACTION * ACTION_PER_TIME * game_framework.frame_time) % FRAMES_PER_ACTION
@@ -66,6 +67,8 @@ class Zombie:
             self.width /= 2
             self.height /= 2
             self.y -= self.width / 2
+            self.offset_x /= 2
+            self.offset_y /= 2
             if self.width < 100 or self.height < 100:
                 game_world.remove_object(self)
 
